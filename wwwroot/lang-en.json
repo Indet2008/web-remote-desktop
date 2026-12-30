@@ -631,7 +631,6 @@
 "일반":"Normal",
 "게임":"Game",
 "내 키보드를 원격 PC로 보내지 않기":"Don't send my keyboard to the remote PC",
-"연결하면 전체 화면으로 (단축키 자동 전송)":"Full screen when connecting (sends shortcuts)",
 "전체 화면에서는 Win, Alt+Tab, Ctrl+W 를 누르면 그대로 원격 PC로 갑니다. Ctrl+Alt+Shift 를 누른 채 F 전체 화면 · K 키 전송 · M 메뉴":"In full screen, Win, Alt+Tab and Ctrl+W go straight to the remote PC.\nHold Ctrl+Alt+Shift and press F: full screen · K: keyboard · M: menu",
 "화면 설정 · 상태":"Display settings · status",
 "최대 전송량":"Max bitrate",

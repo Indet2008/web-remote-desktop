@@ -321,7 +321,6 @@
     <label class="rm-set" data-a="control"><span>단축키 보내기</span><select class="ad-input" id="combo" title="단축키 보내기"><option value="">고르기</option><option value="MetaLeft">Win</option><option value="AltLeft+Tab">Alt+Tab</option><option value="MetaLeft+Tab">Win+Tab (작업 보기)</option><option value="AltLeft+F4">Alt+F4</option><option value="MetaLeft+KeyD">Win+D (바탕화면)</option><option value="MetaLeft+KeyE">Win+E (탐색기)</option><option value="MetaLeft+KeyR">Win+R (실행)</option><option value="MetaLeft+KeyI">Win+I (설정)</option><option value="MetaLeft+KeyV">Win+V (클립보드 기록)</option><option value="MetaLeft+ShiftLeft+KeyS">Win+Shift+S (캡처)</option><option value="ControlLeft+Escape">Ctrl+Esc (시작)</option><option value="ControlLeft+KeyW">Ctrl+W</option><option value="ControlLeft+KeyT">Ctrl+T</option><option value="ControlLeft+KeyN">Ctrl+N</option><option value="ControlLeft+Tab">Ctrl+Tab</option><option value="F11">F11</option><option value="PrintScreen">PrtSc</option><option value="AudioVolumeMute">음소거</option><option value="AudioVolumeDown">볼륨 -</option><option value="AudioVolumeUp">볼륨 +</option><option value="MediaPlayPause">재생/일시정지</option></select></label>
     <label class="rm-set rm-d" data-a="control"><span>입력 방식</span><select class="ad-input" id="kmode" title="키 입력 방식"><option value="text">일반</option><option value="raw">게임</option></select></label>
     <label class="rm-chk rm-gap" title="Ctrl+Alt+Shift+K"><input type="checkbox" id="keyOff"> 내 키보드를 원격 PC로 보내지 않기</label>
-    <label class="rm-chk rm-gap rm-d" id="autoFullRow"><input type="checkbox" id="autoFull"> 연결하면 전체 화면으로 (단축키 자동 전송)</label>
     <p class="rm-msg rm-d">전체 화면에서는 Win, Alt+Tab, Ctrl+W 를 누르면 그대로 원격 PC로 갑니다.
 Ctrl+Alt+Shift 를 누른 채 F 전체 화면 · K 키 전송 · M 메뉴</p>
   </details>
@@ -856,7 +855,6 @@ $("pcAdd").onclick = async () => {
 $("pcName").addEventListener("keydown", e => { if (e.key === "Enter") $("pcAdd").click(); });
 
 function openViewer() {
-  if (canLock && autoFull && !my.view && !keysOff && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
   $("pcs").style.display = "none";
   if (chat.pc !== curPc) { chat.pc = curPc; chat.unread = 0; $("chatLog").replaceChildren(); chatBadge(); termDrop(); termSetOpen(false); $("termOut").textContent = ""; $("termMsg").textContent = ""; fs.path = ""; latest = null; $("check").textContent = "업데이트 확인"; $("updMsg").textContent = ""; procData = []; svcData = []; renderProcs(); renderSvcs(); $("powerMsg").textContent = $("schedMsg").textContent = $("resMsg").textContent = ""; }
   vid.failed = vid.hevcFailed = false; showCodec();
@@ -1255,11 +1253,7 @@ function showKeysOff() {
 }
 showKeysOff();
 const canLock = !mobile && !!(navigator.keyboard && navigator.keyboard.lock && document.documentElement.requestFullscreen);
-let autoFull = localStorage.getItem("remoteAutoFull") !== "0";
-$("autoFull").checked = autoFull;
-$("autoFullRow").hidden = !canLock;
 $("ovCombos").hidden = canLock;
-$("autoFull").onchange = () => { autoFull = $("autoFull").checked; localStorage.setItem("remoteAutoFull", autoFull ? "1" : "0"); };
 $("keyOff").onclick = () => {
   keysOff = !keysOff;
   localStorage.setItem("remoteKeysOff", keysOff ? "1" : "0");

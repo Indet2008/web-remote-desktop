@@ -1,4 +1,4 @@
-# Remote 1.0.0 User Guide
+# Remote 1.0.1 User Guide
 
 View and control your home Windows PC from a web browser.
 
