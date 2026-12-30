@@ -310,7 +310,7 @@ internal static partial class Program
             if (agents.ContainsKey(pc.Id))
                 return Results.Json(new { error = "이미 켜져 있습니다." }, statusCode: 400);
             if (pc.Nets is not { Length: > 0 })
-                return Results.Json(new { error = "이 PC 의 네트워크 정보가 아직 없습니다. 2.0.0 이상으로 메인 PC 에 한 번 연결되면 켤 수 있습니다." }, statusCode: 400);
+                return Results.Json(new { error = "이 PC 의 네트워크 정보가 아직 없습니다. 메인 PC 에 한 번 연결되면 켤 수 있습니다." }, statusCode: 400);
             if (await WakeOnLan.Send(pc.Nets) == 0)
                 return Results.Json(new { error = "켜는 신호를 보내지 못했습니다. 메인 PC 의 네트워크 연결을 확인하세요." }, statusCode: 500);
             Log($"전원 켜기 신호: {pc.Name} ({email})");

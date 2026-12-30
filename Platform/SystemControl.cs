@@ -196,7 +196,7 @@ internal static class SystemControl
 
         try
         {
-            bool strict = System.Version.TryParse(version, out Version v) && v >= new Version(2, 1, 0);
+            bool strict = System.Version.TryParse(version, out _);
             ProcessStartInfo watch = new(old) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(current) };
             foreach (string a in new[] { UpdateWatch.Flag, current, Environment.ProcessId.ToString(), strict ? "strict" : "" })
                 watch.ArgumentList.Add(a);

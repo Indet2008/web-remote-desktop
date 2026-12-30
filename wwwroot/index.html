@@ -1910,7 +1910,7 @@ async function loadSystem() {
   $("autostart").checked = j.autoStart;
   $("secure").checked = !!j.secure;
   $("secure").disabled = j.secure === undefined || !j.secureReady;
-  $("secureMsg").textContent = j.secure === undefined ? "이 PC 의 Remote 를 2.0.0 이상으로 업데이트하면 쓸 수 있습니다." : j.secureReady ? "" : "Remote 를 관리자 권한으로 실행해야 쓸 수 있습니다.";
+  $("secureMsg").textContent = j.secure === undefined ? "이 PC 의 Remote 를 최신 버전으로 업데이트하면 쓸 수 있습니다." : j.secureReady ? "" : "Remote 를 관리자 권한으로 실행해야 쓸 수 있습니다.";
   showVirtual(j.virtualDisplay);
   $("check").disabled = !j.updateUrl;
   $("check").title = j.updateUrl ? "GitHub " + j.repo : "config.json에 GitHubRepo가 없습니다";
