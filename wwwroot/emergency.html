@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Remote 비상 제어</title>
+<link rel="stylesheet" href="/admin.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: var(--ad-bg); color: var(--ad-text); }
+  .box { width: min(380px, calc(100% - 32px)); padding: 24px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  #msg:empty { display: none; }
+  p { color: var(--ad-dim); font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="ad-panel box">
+  <h1 class="ad-panel-title" style="margin:0 0 8px">Remote 비상 제어</h1>
+  <p>로그인이 안 될 때 쓰는 비상용입니다. 비상 키는 Remote 창의 <b>emergency</b> 명령이나, 처음 만들 때 받은 메일에 있습니다.</p>
+  <label class="ad-field"><span>비상 키</span><input class="ad-input" id="key" type="password" autocomplete="off"></label>
+  <div class="row">
+    <button class="ad-btn ad-btn-sm" id="app">Remote만 다시 시작</button>
+    <button class="ad-btn ad-btn-sm" id="restart">PC 재부팅</button>
+    <button class="ad-btn ad-btn-sm" id="shutdown">PC 끄기</button>
+  </div>
+  <div class="ad-flash" id="msg" style="margin-top:12px"></div>
+</div>
+<script>
+async function go(action, label) {
+  if (!confirm(label + " 할까요?")) return;
+  const msg = document.getElementById("msg");
+  msg.textContent = "보내는 중…";
+  try {
+    const r = await fetch("/api/emergency", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: document.getElementById("key").value, action }) });
+    const j = await r.json().catch(() => ({}));
+    msg.textContent = r.ok ? label + " 명령을 보냈습니다." : (j.error || "실패했습니다.");
+  } catch { msg.textContent = "PC 에 연결하지 못했습니다."; }
+}
+document.getElementById("app").onclick = () => go("app", "Remote 다시 시작");
+document.getElementById("restart").onclick = () => go("restart", "PC 재부팅");
+document.getElementById("shutdown").onclick = () => go("shutdown", "PC 끄기");
+</script>
+</body>
+</html>
