@@ -213,7 +213,7 @@ internal static partial class Program
 
     static int AutoStartSetup(string mode)
     {
-        Console.Title = "Remote 자동 실행 설정";
+        Console.Title = Lang.T("Remote 자동 실행 설정");
         try
         {
             if (!SystemStats.IsAdmin)

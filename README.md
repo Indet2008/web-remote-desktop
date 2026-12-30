@@ -1,6 +1,6 @@
 # Remote
 
-**English:** Control your Windows PC from a web browser. See the [English user guide](USAGE_EN.md). The interface is in Korean, and by default only Korean IPs can connect (set `"AllowedCountry": ""` to change this).
+**English:** Control your Windows PC from a web browser. See the [English user guide](USAGE_EN.md). The interface is available in English and Korean. By default only Korean IPs can connect (set `"AllowedCountry": ""` to change this).
 
 집 PC(Windows) 화면을 브라우저로 보고 마우스·키보드로 조작하는 원격 데스크톱 프로그램입니다.
 설치할 것 없이 `Remote.exe` 하나로 동작하고, 접속하는 쪽은 브라우저만 있으면 됩니다.

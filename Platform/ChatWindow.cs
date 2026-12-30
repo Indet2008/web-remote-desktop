@@ -222,7 +222,7 @@ internal static class ChatWindow
     {
         if (_window == IntPtr.Zero)
             return;
-        Add($"— {text} —");
+        Add($"— {Lang.T(text)} —");
         PostMessageW(_window, WM_TITLE, IntPtr.Zero, IntPtr.Zero);
     }
 
@@ -280,15 +280,15 @@ internal static class ChatWindow
                 x = work.Right - w - S(16);
                 y = work.Bottom - h - S(16);
             }
-            _window = CreateWindowExW(0x8 | 0x80, "RemoteChatWindow", "Remote 채팅", 0x00CC0000, x, y, w, h, IntPtr.Zero, IntPtr.Zero, instance, IntPtr.Zero);
+            _window = CreateWindowExW(0x8 | 0x80, "RemoteChatWindow", Lang.T("Remote 채팅"), 0x00CC0000, x, y, w, h, IntPtr.Zero, IntPtr.Zero, instance, IntPtr.Zero);
             if (_window == IntPtr.Zero)
                 throw new InvalidOperationException($"CreateWindowEx {Marshal.GetLastWin32Error()}");
             _log = CreateWindowExW(0x200, "EDIT", "", 0x40000000 | 0x10000000 | 0x00200000 | 0x4 | 0x40 | 0x800, 0, 0, 0, 0, _window, new IntPtr(IdLog), instance, IntPtr.Zero);
             _input = CreateWindowExW(0x200, "EDIT", "", 0x40000000 | 0x10000000 | 0x00010000 | 0x80, 0, 0, 0, 0, _window, new IntPtr(IdInput), instance, IntPtr.Zero);
-            _send = CreateWindowExW(0, "BUTTON", "보내기", 0x40000000 | 0x10000000 | 0x00010000 | 0x1, 0, 0, 0, 0, _window, new IntPtr(IdSend), instance, IntPtr.Zero);
+            _send = CreateWindowExW(0, "BUTTON", Lang.T("보내기"), 0x40000000 | 0x10000000 | 0x00010000 | 0x1, 0, 0, 0, 0, _window, new IntPtr(IdSend), instance, IntPtr.Zero);
             SendMessageW(_log, EM_SETLIMITTEXT, new IntPtr(1 << 20), IntPtr.Zero);
             SendMessageW(_input, EM_SETLIMITTEXT, new IntPtr(2000), IntPtr.Zero);
-            SendMessageW(_input, EM_SETCUEBANNER, new IntPtr(1), "메시지를 입력하고 Enter");
+            SendMessageW(_input, EM_SETCUEBANNER, new IntPtr(1), Lang.T("메시지를 입력하고 Enter"));
             ApplyFont();
             Layout();
             UpdateTitle();
@@ -338,7 +338,7 @@ internal static class ChatWindow
     {
         int n = 0;
         try { n = StreamSession.LiveCount; } catch { }
-        SetWindowTextW(_window, n > 0 ? $"Remote 채팅 · 원격 접속 {n}명" : "Remote 채팅 · 원격 접속 없음");
+        SetWindowTextW(_window, Lang.T(n > 0 ? $"Remote 채팅 · 원격 접속 {n}명" : "Remote 채팅 · 원격 접속 없음"));
     }
 
     private static void Flush()
@@ -370,11 +370,11 @@ internal static class ChatWindow
         try { sent = StreamSession.ChatAll(text); } catch { }
         if (sent == 0)
         {
-            _pending.Enqueue("— 원격 접속 중인 사용자가 없어 보내지 못했습니다 —");
+            _pending.Enqueue(Lang.T("— 원격 접속 중인 사용자가 없어 보내지 못했습니다 —"));
         }
         else
         {
-            _pending.Enqueue($"[{DateTime.Now:HH:mm}] 나: {text}");
+            _pending.Enqueue($"[{DateTime.Now:HH:mm}] {Lang.T("나")}: {text}");
             SetWindowTextW(_input, "");
         }
         Flush();

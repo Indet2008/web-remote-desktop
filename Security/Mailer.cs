@@ -50,7 +50,7 @@ internal sealed class Mailer
         string code = RandomNumberGenerator.GetInt32(0, 1_000_000).ToString("D6");
         try
         {
-            Send(email, $"[Remote] 인증번호 {code}", Body(code));
+            Send(email, Lang.T($"[Remote] 인증번호 {code}"), Lang.Html(Body(code)));
         }
         catch (Exception e)
         {
@@ -70,6 +70,9 @@ internal sealed class Mailer
     {
         if (!Enabled)
             return;
+        title = Lang.T(title);
+        footer = Lang.T(footer);
+        rows = rows.Select(r => (Lang.T(r.Label), Lang.T(r.Value))).ToArray();
         string Esc(string v) => WebUtility.HtmlEncode(v ?? "-");
         string table = string.Concat(rows.Select(r =>
             $"<tr><td style=\"padding:6px 12px 6px 0;color:#6f6f6f;white-space:nowrap\">{Esc(r.Label)}</td><td style=\"padding:6px 0;color:#1c1c1c\">{Esc(r.Value)}</td></tr>"));

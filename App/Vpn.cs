@@ -31,7 +31,7 @@ internal static partial class Program
             }
             ctx.Response.StatusCode = 403;
             ctx.Response.ContentType = "text/plain; charset=utf-8";
-            await ctx.Response.WriteAsync($"VPN 이나 프록시로는 접속할 수 없습니다. 끄고 다시 접속해 주세요. (감지: {kind}, IP {text})");
+            await ctx.Response.WriteAsync(Lang.For(ctx, $"VPN 이나 프록시로는 접속할 수 없습니다. 끄고 다시 접속해 주세요. (감지: {kind}, IP {text})"));
             return;
         }
         await next(ctx);

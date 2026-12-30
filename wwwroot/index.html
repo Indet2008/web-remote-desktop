@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Remote">
 <script>(function(){try{var t=localStorage.getItem("gdb-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script>(function(){var l;try{l=localStorage.getItem("remoteLang")}catch(e){}if(l!=="ko"&&l!=="en")l=/^ko\b/i.test(navigator.language||"")?"ko":"en";document.documentElement.lang=l;if(l==="en")document.write('<script src="/lang.js"><\/script>')})()</script>
 <title>Remote</title>
 <link rel="stylesheet" href="/admin.css">
 <script src="/qrcode.js"></script>
@@ -91,6 +92,7 @@
   #kickedMsg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; z-index: 6; text-align: center; max-width: min(380px, calc(100% - 32px)); }
   #composeMsg { position: absolute; bottom: 16px; left: 16px; z-index: 5; padding: 6px 14px; border-radius: 10px; background: rgba(20, 20, 20, .88); color: #fff; font-size: 20px; line-height: 1.4; pointer-events: none; }
   #dropMsg { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); max-width: min(520px, calc(100% - 32px)); z-index: 5; }
+  html[lang=en] #stage.dragging::after { content: "Drop files here to upload them to the remote PC" !important; }
   #stage.dragging::after { content: "여기에 놓으면 원격 PC 로 파일을 올립니다"; position: absolute; inset: 12px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--ad-accent, #4f8cff); border-radius: 12px; background: rgba(0, 0, 0, .45); color: #fff; font-size: 18px; z-index: 7; pointer-events: none; }
   #blockedMsg { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); max-width: min(520px, calc(100% - 32px)); z-index: 5; }
   #stage > .ad-flash { left: 0; right: 0; transform: none; animation: ad-fade .2s ease both; width: fit-content; margin: 0 auto; padding: 12px 18px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; background: #1b1b1d; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; word-break: keep-all; box-shadow: 0 8px 28px rgba(0, 0, 0, .45); pointer-events: none; }
@@ -227,6 +229,7 @@
       <div class="ad-flash ad-flash-error" id="err"></div>
       <button id="go" class="ad-btn ad-btn-primary ad-btn-block" type="submit">로그인</button>
     </form>
+    <div class="rm-foot"><button type="button" class="rm-link" data-lang-toggle translate="no"></button></div>
   </div>
 </div>
 <div id="pcs" class="ad-login" style="display:none">
@@ -249,7 +252,7 @@
     </div>
     <div class="rm-row" style="margin-top:8px"><button class="ad-btn ad-btn-sm" id="pcUpdate">모든 PC 업데이트</button></div>
     </details>
-    <div class="rm-foot"><button class="rm-link" id="pcRefresh">새로 고침</button><button class="rm-link" id="pcOut">로그아웃</button></div>
+    <div class="rm-foot"><button class="rm-link" id="pcRefresh">새로 고침</button><button class="rm-link" id="pcOut">로그아웃</button><button type="button" class="rm-link" data-lang-toggle translate="no"></button></div>
   </div>
 </div>
 <div id="viewer">
@@ -263,7 +266,7 @@
     <button class="ad-btn ad-btn-sm rm-d" id="full" title="Win, Alt+Tab 같은 단축키도 원격 PC로 보냅니다 (Ctrl+Alt+Shift+F)">전체 화면</button>
     <button class="ad-btn ad-btn-sm" id="menuBtn">메뉴</button>
   </div>
-  <div id="stage"><div id="composeMsg" aria-hidden="true" hidden></div><button class="ad-btn ad-btn-sm" id="zoomReset" hidden>100%</button><canvas id="screen" tabindex="0"></canvas><div id="kickedMsg" class="ad-panel" hidden><p class="rm-msg" id="kickedText" style="margin:0 0 10px">다른 곳에서 원격에 접속해 이 화면의 연결을 끊었습니다.</p><button class="ad-btn ad-btn-sm ad-btn-primary" id="takeBack">여기서 다시 연결</button></div><div id="dropMsg" class="ad-flash" hidden></div><div id="blockedMsg" class="ad-flash ad-flash-error" hidden>PC 화면을 볼 수 없습니다. 잠금 화면이나 관리자 확인 창이 떠 있을 수 있습니다. 풀리면 자동으로 다시 보입니다.
+  <div id="stage"><div id="composeMsg" translate="no" aria-hidden="true" hidden></div><button class="ad-btn ad-btn-sm" id="zoomReset" hidden>100%</button><canvas id="screen" tabindex="0"></canvas><div id="kickedMsg" class="ad-panel" hidden><p class="rm-msg" id="kickedText" style="margin:0 0 10px">다른 곳에서 원격에 접속해 이 화면의 연결을 끊었습니다.</p><button class="ad-btn ad-btn-sm ad-btn-primary" id="takeBack">여기서 다시 연결</button></div><div id="dropMsg" class="ad-flash" hidden></div><div id="blockedMsg" class="ad-flash ad-flash-error" hidden>PC 화면을 볼 수 없습니다. 잠금 화면이나 관리자 확인 창이 떠 있을 수 있습니다. 풀리면 자동으로 다시 보입니다.
 여기서 바로 조작하려면 메뉴 → PC 관리 → 시스템 → 자동 실행 · 잠금 화면에서 켜 두세요.</div></div>
 </div>
 <div id="keys" hidden>
@@ -328,7 +331,7 @@ Ctrl+Alt+Shift 를 누른 채 F 전체 화면 · K 키 전송 · M 메뉴</p>
     <label class="rm-set"><span>전송 방식</span><select class="ad-input" id="codec" title="전송 방식"><option value="auto">영상 H.264</option><option value="hevc">영상 HEVC (H.265)</option><option value="jpeg">그림 JPEG</option></select></label>
     <div id="stats"></div>
   </details>
-  <div class="rm-foot"><button class="rm-link" data-a="account" id="acct">계정</button><button class="rm-link" id="out">로그아웃</button><button type="button" class="ad-theme-tg" data-theme-toggle title="테마 바꾸기" aria-label="테마 바꾸기"></button></div>
+  <div class="rm-foot"><button class="rm-link" data-a="account" id="acct">계정</button><button class="rm-link" id="out">로그아웃</button><button type="button" class="rm-link" data-lang-toggle translate="no"></button><button type="button" class="ad-theme-tg" data-theme-toggle title="테마 바꾸기" aria-label="테마 바꾸기"></button></div>
 </div>
 <div id="panel" class="ad-panel rm-panel">
   <h2 class="ad-panel-title">전원 · <span id="machine"></span></h2>
@@ -934,7 +937,7 @@ function statLines() {
   if (net && net.perf) lines.push(`캡처 ${net.perf.grab}ms${net.perf.conv != null ? ` · 변환 ${net.perf.conv}ms` : ""} · 인코딩 ${net.perf.enc}ms · 전송 대기 ${net.perf.ack}ms`, `${net.perf.cap} · ${net.perf.encoder || "-"}` + (net.perf.video != null ? ` · 영상 ${net.perf.video}Mbps` : "") + (net.perf.mbps != null ? ` · 최대 ${net.perf.mbps}Mbps` : "") + (net.perf.rate ? ` · 속도 ${net.perf.rate}${net.perf.trim < 1 ? ` ×${net.perf.trim}` : ""}` : "") + (net.perf.tick != null ? ` · 타이머 ${net.perf.tick}ms` : ""), ...(net.perf.desk != null ? [`원격 PC 가 화면을 그린 횟수 ${net.perf.desk} fps` + (net.perf.hz != null ? ` · 모니터 ${net.perf.hz}Hz` : "") + (net.perf.screen ? ` · ${net.perf.screen} · 가상 모니터 ${net.perf.virt ? "켜짐" : "꺼짐"}` : "")] : []));
   if (net && net.perf && net.perf.delay) lines.push(`전송 지연 ${net.perf.delay}ms`);
   if (net && net.perf && net.perf.note) lines.push(`게임 모드를 못 쓰는 이유: ${net.perf.note}`);
-  if (net) lines.push(net.ver ? `이 PC 의 Remote v${net.ver}` : "이 PC 의 Remote 가 1.9.1 보다 낮은 버전입니다");
+  if (net) lines.push(net.ver ? `이 PC 의 Remote v${net.ver}` : "이 PC 의 Remote 가 낮은 버전입니다");
   return lines.join("\n");
 }
 function showStats() { $("stats").textContent = statLines(); }
@@ -942,6 +945,7 @@ $("status").title = "누르면 자세한 상태를 복사합니다";
 $("status").onclick = async () => {
   if (!ws || ws.readyState !== 1) return;
   const text = `${statLines()}\n전송 ${net && net.perf ? net.perf.sent : "?"} fps · 화질 ${$("preset").selectedOptions[0].textContent} · ${currentCodec()}`;
+  if (window.tr) text = tr(text);
   try { await navigator.clipboard.writeText(text); lastClip = text; flash("상태를 복사했습니다. 그대로 붙여 넣으면 됩니다."); }
   catch { flash("복사하지 못했습니다. 메뉴 → 화면 설정 · 상태에서 봐 주세요."); }
 };
@@ -1787,6 +1791,7 @@ async function loadFiles(path) {
   const rowOf = x => {
     const row = el("div", null, "fs-item");
     row.append(el("span", x.dir ? "📁" : "📄"), el("span", x.name, "fs-name"), el("span", x.dir ? (x.modified || "") : `${size(x.size)} · ${x.modified}`, "fs-meta"));
+    if (j.path) row.children[1].translate = false;
     row.title = x.dir ? "열기" : "내려받기";
     row.onclick = () => x.dir ? loadFiles(x.path) : download(x);
     return row;
@@ -1914,12 +1919,12 @@ async function loadSystem() {
   showVirtual(j.virtualDisplay);
   $("check").disabled = !j.updateUrl;
   $("check").title = j.updateUrl ? "GitHub " + j.repo : "config.json에 GitHubRepo가 없습니다";
-  $("pubip").textContent = (j.publicIp || "확인 중") + (j.domain ? `\n${j.domain} → ${j.domainIp || "조회 실패"}` + (j.publicIp && j.domainIp ? (j.publicIp === j.domainIp ? " (맞음)" : " (다름! 가비아 DNS 수정 필요)") : "") : "");
+  $("pubip").textContent = (j.publicIp || "확인 중") + (j.domain ? `\n${j.domain} → ${j.domainIp || "조회 실패"}` + (j.publicIp && j.domainIp ? (j.publicIp === j.domainIp ? " (맞음)" : " (다름! DNS 수정 필요)") : "") : "");
   $("macs").textContent = j.adapters.map(a => `${a.wired ? "유선" : "무선"} ${a.name}\nMAC ${a.mac}  IP ${a.ip || "-"}`).join("\n\n") || "-";
 }
 
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-function when(t) { const d = new Date(t); return isNaN(d) ? t : d.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+function when(t) { const d = new Date(t); return isNaN(d) ? t : d.toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); }
 function device(ua) {
   if (!ua) return "알 수 없음";
   const os = /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Windows/.test(ua) ? "Windows" : /Mac OS/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "";
@@ -2106,7 +2111,7 @@ function chatScroll() { const log = $("chatLog"); while (log.children.length > 3
 function chatAdd(text, me, who) {
   const d = document.createElement("div"); d.className = "chat-m" + (me ? " me" : "");
   const t = document.createElement("div"); t.className = "chat-t"; t.textContent = (me ? "나" : who || "원격 PC") + " · " + new Date().toTimeString().slice(0, 5);
-  const b = document.createElement("div"); b.textContent = text;
+  const b = document.createElement("div"); b.translate = false; b.textContent = text;
   d.append(t, b); $("chatLog").append(d); chatScroll();
 }
 function chatNote(text) { const d = document.createElement("div"); d.className = "chat-note"; d.textContent = text; $("chatLog").append(d); chatScroll(); }
@@ -2234,7 +2239,7 @@ function renderProcs() {
   $("procCount").textContent = `${list.length}개`;
   $("procList").replaceChildren(...list.slice(0, 300).map(p => {
     const row = document.createElement("div");
-    const name = document.createElement("span"); name.className = "pn"; name.title = `${p.name} (PID ${p.pid})${p.title ? "\n" + p.title : ""}`;
+    const name = document.createElement("span"); name.className = "pn"; name.translate = false; name.title = `${p.name} (PID ${p.pid})${p.title ? "\n" + p.title : ""}`;
     name.textContent = p.name;
     if (p.title) { const t = document.createElement("small"); t.textContent = p.title; name.append(t); }
     const cpu = document.createElement("span"); cpu.className = "pv"; cpu.textContent = p.cpu == null ? "-" : p.cpu.toFixed(1) + "%";
@@ -2326,7 +2331,7 @@ function renderSvcs() {
   $("svcCount").textContent = `${list.length}개`;
   $("svcList").replaceChildren(...list.slice(0, 400).map(x => {
     const row = el("div");
-    const n = el("span", x.display, "pn"); n.append(el("small", x.name, null)); n.title = `${x.display}\n${x.name}\n시작 유형: ${svcStart[x.start] || x.start}`;
+    const n = el("span", x.display, "pn"); n.translate = false; n.append(el("small", x.name, null)); n.title = `${x.display}\n${x.name}\n시작 유형: ${svcStart[x.start] || x.start}`;
     const st = el("span", svcStatus[x.status] || x.status, "pv " + (x.status === "Running" ? "ok" : "dim"));
     row.append(n, st);
     const act = (label, action) => {
@@ -2464,7 +2469,7 @@ function showVirtual(v) {
   $("vdMode").disabled = !v;
   $("vdInstall").hidden = !v || v.installed;
   $("vdState").textContent = !v ? "" : v.on ? "켜짐" : v.installed ? "꺼짐" : "드라이버 없음";
-  $("vdMsg").textContent = !v ? "이 PC 의 Remote 를 2.4.0 이상으로 업데이트하면 쓸 수 있습니다." : v.error ? `가상 모니터를 켜지 못했습니다: ${v.error}` : !v.installed ? "모니터가 없는 PC 는 화면이 30fps 정도로 묶일 수 있습니다. 드라이버를 설치하면 접속할 때 60Hz 가상 모니터를 켭니다." : "";
+  $("vdMsg").textContent = !v ? "이 PC 의 Remote 를 최신 버전으로 업데이트하면 쓸 수 있습니다." : v.error ? `가상 모니터를 켜지 못했습니다: ${v.error}` : !v.installed ? "모니터가 없는 PC 는 화면이 30fps 정도로 묶일 수 있습니다. 드라이버를 설치하면 접속할 때 60Hz 가상 모니터를 켭니다." : "";
   if (v) $("vdMode").value = v.mode;
   $("vdMode").dataset.now = $("vdMode").value;
 }
@@ -2560,6 +2565,11 @@ function drawTheme() {
   document.querySelectorAll("[data-theme-toggle]").forEach(b => b.innerHTML = root.dataset.theme === "light" ? MOON : SUN);
   document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "light" ? "#f5f5f4" : "#141414";
 }
+document.querySelectorAll("[data-lang-toggle]").forEach(b => {
+  const to = document.documentElement.lang === "en" ? "ko" : "en";
+  b.textContent = to === "en" ? "English" : "한국어";
+  b.onclick = () => { localStorage.setItem("remoteLang", to); location.reload(); };
+});
 document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {
   root.classList.add("theme-anim");
   root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";

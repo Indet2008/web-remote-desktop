@@ -25,10 +25,16 @@ if (args.Length > 3 && args[0] == UpdateWatch.Flag)
 }
 if (args.Length > 0 && args[0] == "--autostart")
 {
+    string language = "";
+    try { language = AppConfig.Load().Language; } catch { }
+    Lang.Use(language);
+    Lang.Attach();
     Environment.ExitCode = AutoStartSetup(args.Length > 1 ? args[1] : "on");
     return;
 }
 
+Lang.Use("");
+Lang.Attach();
 FileLog.Start();
 Native.SetProcessDpiAwarenessContext(new IntPtr(-4));
 Console.Title = $"Remote {SystemControl.Version}";
@@ -48,6 +54,7 @@ catch (ConfigException e)
     Fail(e.Message);
     return;
 }
+Lang.Use(config.Language);
 if (FileLog.Use(config.LogFolder) is string logError)
     Log($"경고: 로그 폴더 {config.LogFolder} 를 쓸 수 없어 {FileLog.Folder} 에 저장합니다. {logError}");
 
@@ -233,7 +240,7 @@ app.Use(async (ctx, next) =>
         }
         ctx.Response.StatusCode = 403;
         ctx.Response.ContentType = "text/plain; charset=utf-8";
-        await ctx.Response.WriteAsync("이 원격 프로그램은 한국에서만 접속할 수 있습니다.");
+        await ctx.Response.WriteAsync(Lang.For(ctx, "이 원격 프로그램은 한국에서만 접속할 수 있습니다."));
         return;
     }
     await next();

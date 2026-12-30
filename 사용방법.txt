@@ -563,6 +563,8 @@ PC 가 꺼지면 Remote 도 꺼지므로, 켜는 것은 PC 밖의 장치가 해�
   "PublicIpAlert": true        집 공인 IP 바뀜 알림 메일
   "PublicIpCheckMinutes": 10   공인 IP 확인 간격(분)
   "PublicDomain": ""           내 도메인 (예: "remote.example.com", 공인 IP 와 맞는지도 확인)
+  "Language": "auto"           Remote 창·트레이·채팅 창·로그·메일 언어 ("ko" 한국어, "en" 영어, "auto" Windows 언어)
+                               웹 화면 언어는 로그인 화면이나 메뉴 아래의 English / 한국어 버튼으로 바꿉니다
   "LogFolder": ""              로그 파일 폴더 (비우면 Remote.exe 옆 logs 폴더)
   "FileFolder": ""             파일 올리기 기본 폴더 (비우면 다운로드 폴더)
   "PreventSleep": true         Remote 가 켜져 있는 동안 PC 절전 막기 (모니터 꺼짐은 그대로)

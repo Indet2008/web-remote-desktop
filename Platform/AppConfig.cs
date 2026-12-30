@@ -12,6 +12,7 @@ public sealed class UserAccount
 
 public sealed class AppConfig
 {
+    public string Language { get; set; } = "auto";
     public int Port { get; set; } = 8443;
     public string CertificatePath { get; set; } = "";
     public string CertificatePassword { get; set; } = "";

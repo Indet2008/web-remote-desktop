@@ -229,7 +229,7 @@ internal sealed class SecureService : ServiceBase
             {
                 if (!Installed)
                 {
-                    IntPtr created = CreateServiceW(manager, Name, "Remote 잠금 화면 도우미", 0xF01FF, 0x10, 2, 1, $"\"{Exe}\" --secure-service", null, IntPtr.Zero, null, null, null);
+                    IntPtr created = CreateServiceW(manager, Name, Lang.T("Remote 잠금 화면 도우미"), 0xF01FF, 0x10, 2, 1, $"\"{Exe}\" --secure-service", null, IntPtr.Zero, null, null, null);
                     if (created == IntPtr.Zero)
                         throw new Win32Exception();
                     CloseServiceHandle(created);
@@ -242,7 +242,7 @@ internal sealed class SecureService : ServiceBase
             using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\" + Name, true))
             {
                 key.SetValue("Environment", new[] { $"DOTNET_BUNDLE_EXTRACT_BASE_DIR={RuntimeFolder}" }, RegistryValueKind.MultiString);
-                key.SetValue("Description", "Remote 에서 Windows 잠금 화면과 UAC 확인 창을 보고 조작할 수 있게 합니다.");
+                key.SetValue("Description", Lang.T("Remote 에서 Windows 잠금 화면과 UAC 확인 창을 보고 조작할 수 있게 합니다."));
             }
             using (Process p = Process.Start(new ProcessStartInfo("sc.exe", $"failure {Name} reset= 86400 actions= restart/5000/restart/5000/restart/30000") { UseShellExecute = false, CreateNoWindow = true }))
                 p.WaitForExit(10000);

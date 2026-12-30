@@ -337,15 +337,15 @@ internal static class Tray
         int guarded = local ? 0 : 0x1;
         try
         {
-            AppendMenuW(menu, 0, MenuToggle, ConsoleVisible ? "Remote 창 숨기기" : "Remote 창 보기");
-            AppendMenuW(menu, 0, MenuChat, "채팅");
-            AppendMenuW(menu, 0, MenuBrowser, "브라우저로 열기");
+            AppendMenuW(menu, 0, MenuToggle, Lang.T(ConsoleVisible ? "Remote 창 숨기기" : "Remote 창 보기"));
+            AppendMenuW(menu, 0, MenuChat, Lang.T("채팅"));
+            AppendMenuW(menu, 0, MenuBrowser, Lang.T("브라우저로 열기"));
             AppendMenuW(menu, 0x800, IntPtr.Zero, null);
-            AppendMenuW(menu, guarded | (HostGuard.ViewOnly ? 0x8 : 0), MenuViewOnly, "원격은 보기만 허용");
-            AppendMenuW(menu, guarded, MenuBlock, HostGuard.Blocked ? $"원격 접속 다시 허용 ({HostGuard.MinutesLeft}분 남음)" : $"원격 끊기 ({HostGuard.BlockMinutes}분 동안 막기)");
+            AppendMenuW(menu, guarded | (HostGuard.ViewOnly ? 0x8 : 0), MenuViewOnly, Lang.T("원격은 보기만 허용"));
+            AppendMenuW(menu, guarded, MenuBlock, Lang.T(HostGuard.Blocked ? $"원격 접속 다시 허용 ({HostGuard.MinutesLeft}분 남음)" : $"원격 끊기 ({HostGuard.BlockMinutes}분 동안 막기)"));
             AppendMenuW(menu, 0x800, IntPtr.Zero, null);
-            AppendMenuW(menu, 0, MenuRestart, "다시 시작");
-            AppendMenuW(menu, guarded, MenuExit, "종료");
+            AppendMenuW(menu, 0, MenuRestart, Lang.T("다시 시작"));
+            AppendMenuW(menu, guarded, MenuExit, Lang.T("종료"));
             GetCursorPos(out POINT p);
             SetForegroundWindow(hwnd);
             int id = TrackPopupMenu(menu, 0x100 | 0x2, p.X, p.Y, 0, hwnd, IntPtr.Zero);
@@ -390,7 +390,7 @@ internal static class Tray
                 break;
             }
             case MenuExit:
-                if (MessageBoxW(hwnd, "Remote 를 종료할까요?\n종료하면 원격 접속이 끊기고 다시 켜기 전까지 접속할 수 없습니다.\n(자동 실행을 등록했다면 5분 안에 다시 켜집니다)", "Remote", 0x4 | 0x20 | 0x100 | 0x10000) != 6)
+                if (MessageBoxW(hwnd, Lang.T("Remote 를 종료할까요?\n종료하면 원격 접속이 끊기고 다시 켜기 전까지 접속할 수 없습니다.\n(자동 실행을 등록했다면 5분 안에 다시 켜집니다)"), "Remote", 0x4 | 0x20 | 0x100 | 0x10000) != 6)
                     break;
                 _log("트레이 메뉴로 Remote 를 종료합니다.");
                 RemoveIcon();

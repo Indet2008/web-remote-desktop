@@ -5,7 +5,7 @@ View and control your home Windows PC from a web browser.
 [한국어 설명서](사용방법.txt)
 
 > **Read this first**
-> - The program's interface is in Korean only. This guide shows the Korean label next to each English name, for example **Menu (메뉴)**.
+> - **Language**: the web page follows your browser's language. Switch between English and Korean with the button on the login screen, in the PC list or at the bottom of the menu. The Remote window, tray menu, chat window, logs and emails follow the Windows display language. To choose one yourself, set `"Language": "en"` or `"ko"` in `config.json` and restart.
 > - **By default, only Korean IP addresses can connect.** Outside Korea, open `config.json`, set `"AllowedCountry": ""`, and restart Remote. Your own PC and your home network can always connect.
 
 ## Contents
@@ -42,13 +42,13 @@ View and control your home Windows PC from a web browser.
 1. Put `Remote.exe` in a folder of its own, for example `C:\Remote`. Settings and database files are created in the same folder.
 2. Right-click `Remote.exe` and choose **Run as administrator**. Administrator rights are needed for accurate CPU temperatures and for controlling administrator windows.
 3. The first run asks two things in the console window:
-   - **Connection key (연결 키)**: just press Enter to use this PC as the main PC. (To add this PC to another main PC, see [section 19](#19-controlling-other-pcs).)
-   - **Account**: enter an email (이메일), a password of at least 10 characters (비밀번호), and the password again (비밀번호 확인). If you have set up email in `config.json` ([section 14](#14-configjson-settings)), also enter the 6-digit code sent to that address. Without email settings, the account is created right away.
-4. When the console shows `Remote 시작: ... :8443`, Remote is running. The window then hides itself and Remote keeps running as a tray icon at the bottom right of the taskbar. If you can't see the icon, click the `^` arrow.
+   - **Connection key**: just press Enter to use this PC as the main PC. (To add this PC to another main PC, see [section 19](#19-controlling-other-pcs).)
+   - **Account**: enter an email, a password of at least 10 characters, and the password again. If you have set up email in `config.json` ([section 14](#14-configjson-settings)), also enter the 6-digit code sent to that address. Without email settings, the account is created right away.
+4. When the console shows `Remote started: ... :8443`, Remote is running. The window then hides itself and Remote keeps running as a tray icon at the bottom right of the taskbar. If you can't see the icon, click the `^` arrow.
    - **Double-click the icon**: show or hide the Remote window (logs and commands)
    - **Right-click the icon**: show/hide window, chat, open in browser, view-only mode, disconnect remote, restart, exit
-     - **View-only (원격은 보기만 허용)**: connected users can only watch and chat. Control, files, terminal and power are blocked. This stays on after Remote restarts. Click it again to turn it off.
-     - **Disconnect (원격 끊기)**: ends the current connection and blocks new ones for 10 minutes. **Allow again (다시 허용)** lifts the block immediately.
+     - **Allow viewing only**: connected users can only watch and chat. Control, files, terminal and power are blocked. This stays on after Remote restarts. Click it again to turn it off.
+     - **End remote access**: ends the current connection and blocks new ones for 10 minutes. **Allow remote access again** lifts the block immediately.
      - These two items and Exit work only for someone sitting at the PC. They are greyed out for remote users, and the `stop` command is blocked too.
 
 Remote connections keep working while the window is hidden.
@@ -101,7 +101,7 @@ win-acme creates a scheduled task that renews the certificate. Remote picks up t
 - From outside: `https://remote.example.com`
 - On the same PC: `http://localhost:8443` (`https://localhost:8443` once a certificate is set)
 
-1. Enter your email and password, then log in (로그인).
+1. Enter your email and password, then log in.
 2. If two-factor authentication is on, enter the 6-digit code from your app.
 3. Your PC's screen appears.
 
@@ -115,28 +115,28 @@ Mouse movement, left/right/middle clicks, dragging, and vertical and horizontal 
 
 - **fps**: how many times per second the picture changed and was sent. Near 0 on a still screen is normal.
 - **1600×900**: resolution you are receiving
-- **CPU**: usage and temperature of the remote PC. "(보드)" means the value comes from a motherboard sensor ([section 10](#10-cpu-temperature-pawnio-driver)).
+- **CPU**: usage and temperature of the remote PC. "(board)" means the value comes from a motherboard sensor ([section 10](#10-cpu-temperature-pawnio-driver)).
 - **↓ ↑**: the remote PC's internet download and upload speed, including the remote screen
 
 ### Monitor
 
-Shown only when the PC has two or more monitors: main monitor, monitor 2, and so on, or all monitors (모든 모니터).
+Shown only when the PC has two or more monitors: main monitor, monitor 2, and so on, or all monitors.
 
-### Picture quality (화질)
+### Picture quality
 
 | Setting | Max width | fps | Use it for |
 |---|---|---|---|
-| Game (게임) | 1920 | 60 | Games and anything that needs a fast response |
-| Smooth (부드럽게) | 1920 | 60 | Everyday use (default) |
-| Sharp (선명하게) | original | 30 | Blurry text |
-| Slow connection (느린 회선) | 960 | 15 | Mobile data and slow lines |
+| Game | 1920 | 60 | Games and anything that needs a fast response |
+| Smooth | 1920 | 60 | Everyday use (default) |
+| Sharp | original | 30 | Blurry text |
+| Slow connection | 960 | 15 | Mobile data and slow lines |
 
 Changes apply at once and are saved in the browser.
 
 ### Game mode
 
 - The screen is compressed directly on the graphics card and sent the moment a new frame is drawn. Quality adjusts to your connection automatically.
-- **Menu → Display settings · status (화면 설정 · 상태) → Max bitrate (최대 전송량)**: automatic, 25, 40 or 60 Mbps. Shown only in game mode.
+- **Menu → Display settings · status → Max bitrate**: automatic, 25, 40 or 60 Mbps. Shown only in game mode.
 - The mouse cursor is drawn on your side, so it doesn't lag.
 - If the game has hidden the cursor, clicking the screen locks the mouse to the game for first-person camera control. Press Esc to release it, or wait until the game shows the cursor again. To send Esc to the game itself, use full screen (Chrome or Edge).
 - It needs a single selected monitor. Phones, view-only access, recording and the JPEG mode use the normal method instead.
@@ -144,25 +144,25 @@ Changes apply at once and are saved in the browser.
 - Game controllers are not supported.
 - If moving windows is smooth but scrolling is choppy, turn on "Show animations in Windows" on the remote PC and restart the affected program.
 
-### Resolution (해상도)
+### Resolution
 
 Follow the quality setting (default), original, or a width of 2560, 1920, 1600, 1280, 960 or 640. The picture is never enlarged beyond the original.
 
-### Sound (소리)
+### Sound
 
-Press **Turn on sound (소리 켜기)** in the menu. Sound arrives about 0.1–0.2 seconds late and uses roughly 50 KB per second. On phones, turn off silent mode. If you hear nothing, check that the remote PC has a default output device.
+Press **Turn on sound** in the menu. Sound arrives about 0.1–0.2 seconds late and uses roughly 50 KB per second. On phones, turn off silent mode. If you hear nothing, check that the remote PC has a default output device.
 
-### Full screen (전체 화면)
+### Full screen
 
 - In full screen, keys such as Win, Alt+Tab, Ctrl+W and Esc go to the remote PC. This needs Chrome, Edge or Whale over HTTPS, and full screen must be started with the **Full screen** button. F11 doesn't work for this.
 - Win+L and Ctrl+Alt+Del are always handled by your own PC.
 - The top bar is replaced by a round floating button. It opens shortcuts, monitor selection, menu, chat and disconnect. You can drag it anywhere. It turns red and shows the reason if the connection drops. If you hide it, press Ctrl+Alt+Shift+M to open the menu.
-- By default, full screen starts when you connect. To change this: **Menu → Keyboard (키보드) → "연결하면 전체 화면으로"**.
+- By default, full screen starts when you connect. To change this: **Menu → Keyboard → "Full screen when connecting"**.
 
 ### Keyboard
 
-- **Normal input (일반, default)**: characters are sent as typed, including text from your own input method.
-- **Game input (게임)**: every key is sent like a real keyboard. Use it when a game ignores your keys.
+- **Normal (default)**: characters are sent as typed, including text from your own input method.
+- **Game**: every key is sent like a real keyboard. Use it when a game ignores your keys.
 
 | Shortcut | Action |
 |---|---|
@@ -170,41 +170,41 @@ Press **Turn on sound (소리 켜기)** in the menu. Sound arrives about 0.1–0
 | Ctrl+Alt+Shift+K | Use the keyboard on your own PC / send it to the remote again |
 | Ctrl+Alt+Shift+M | Open/close the menu |
 
-- **Menu → Keyboard → Send shortcut (단축키 보내기)** sends Win, Alt+Tab, Alt+F4, Win+Tab, Win+D/E/R/I/V, screen capture, volume and media keys.
-- Ctrl+Alt+Del can't be sent. Use the **Task Manager (작업 관리자)** button instead.
-- **"내 키보드를 원격 PC로 보내지 않기"** stops your keyboard and pasting from reaching the remote PC. Useful when you only want to watch.
+- **Menu → Keyboard → Send shortcut** sends Win, Alt+Tab, Alt+F4, Win+Tab, Win+D/E/R/I/V, screen capture, volume and media keys.
+- Ctrl+Alt+Del can't be sent. Use the **Task Manager** button instead.
+- **"Don't send my keyboard to the remote PC"** stops your keyboard and pasting from reaching the remote PC. Useful when you only want to watch.
 - On a Mac, Cmd+C, X, A, Z, S and F work as Ctrl shortcuts on the remote PC.
 
-### Clipboard (클립보드)
+### Clipboard
 
 - Text or images copied on the remote PC are placed on your clipboard automatically over HTTPS or localhost. If the browser blocks this, use the copy button in the clipboard window.
 - To paste something from your PC, press Ctrl+V on the remote screen.
 - Limits: 200,000 characters of text, 12 MB per image
 - Copying files through the clipboard isn't supported. Drag them onto the screen or use the file window.
 
-### Chat (채팅)
+### Chat
 
 The remote user and the person at the PC can exchange messages. In the browser, use the **Chat** button. On the PC, a chat window pops up at the bottom right. To start from the PC, right-click the tray icon and choose Chat. Messages are not saved.
 
-### Files (파일)
+### Files
 
 - **Drag and drop**: drop files from your PC onto the remote screen to upload them to the Downloads folder, or to the folder you set.
-- **File window**: browse Desktop, Downloads, Documents and drives. Click a file to download it, or use **Upload here (여기에 올리기)**. Up to 8 GB per file.
+- **File window**: browse Desktop, Downloads, Documents and drives. Click a file to download it, or use **Upload here**. Up to 8 GB per file.
 - If the name already exists, the file is saved as `name (1).ext`.
 - You are asked for your password the first time. Transfers are written to the log.
 
-### PC management (메뉴 → PC 관리)
+### PC management (Menu → PC management)
 
-- **Programs (프로그램)**: running programs sorted by CPU usage, with search and force quit. Core Windows processes are protected.
-- **Task Manager (작업 관리자)**: opens Task Manager on the remote screen.
-- **Terminal (터미널)**: run commands in cmd or PowerShell without the screen.
+- **Programs**: running programs sorted by CPU usage, with search and force quit. Core Windows processes are protected.
+- **Task Manager**: opens Task Manager on the remote screen.
+- **Terminal**: run commands in cmd or PowerShell without the screen.
   - Enter runs the command, Shift+Enter adds a line, and ↑↓ recall earlier commands.
   - It runs with the same rights as Remote, usually administrator, so be careful.
-  - Full-screen console programs and Ctrl+C don't work. Reopen the terminal (다시 열기) to stop a stuck command.
+  - Full-screen console programs and Ctrl+C don't work. Reopen the terminal to stop a stuck command.
   - It closes after 3 minutes if the window isn't being viewed.
-- **Services (서비스)**: start, stop or restart Windows services. Core services are protected.
-- **System (시스템)**: see [section 7](#7-system-and-account-menus).
-- **History (기록)**: the last 100 logins and remote sessions, plus blocked connections. Records are kept for 90 days. If you see an unknown IP, change your password at once and log out other devices.
+- **Services**: start, stop or restart Windows services. Core services are protected.
+- **System**: see [section 7](#7-system-and-account-menus).
+- **History**: the last 100 logins and remote sessions, plus blocked connections. Records are kept for 90 days. If you see an unknown IP, change your password at once and log out other devices.
 
 ### Log files
 
@@ -217,9 +217,9 @@ Logs are saved by date in the `logs` folder next to `Remote.exe` and deleted aft
 
 ### Screenshot, recording and screen sharing
 
-- **Screenshot (스크린샷)**: saves the current picture as a PNG.
-- **Recording (녹화)**: saves the screen as a video. Turn on sound first if you want it included. The file is split at 1 GB or when the screen size changes. Don't close or hide the tab while recording.
-- **Screen sharing (화면 공유)**: creates a time-limited link that lets someone watch without logging in, up to 3 viewers per PC. **Disconnect (끊기)** ends it immediately. The country and VPN restrictions also apply to viewers.
+- **Screenshot**: saves the current picture as a PNG.
+- **Record**: saves the screen as a video. Turn on sound first if you want it included. The file is split at 1 GB or when the screen size changes. Don't close or hide the tab while recording.
+- **Share screen**: creates a time-limited link that lets someone watch without logging in, up to 3 viewers per PC. **End** ends it immediately. The country and VPN restrictions also apply to viewers.
 
 ### Several devices
 
@@ -227,7 +227,7 @@ The device that connected last gets control, and the older one is disconnected. 
 
 ### Phones and tablets
 
-- **Menu (메뉴)** opens all functions. **Keyboard (키보드)** opens a bar with special keys. Ctrl, Alt, Shift and Win stay pressed until the next key.
+- **Menu** opens all functions. **Keyboard** opens a bar with special keys. Ctrl, Alt, Shift and Win stay pressed until the next key.
 - To add Remote as an app: on iPhone, use Safari → Share → Add to Home Screen. On Android, use Chrome → ⋮ → Add to Home screen.
 
 | Gesture (direct touch, default) | Action |
@@ -239,7 +239,7 @@ The device that connected last gets control, and the older one is disconnected. 
 | Pinch | Zoom up to 5× |
 | Two-finger drag | Scroll, or move the view when zoomed in |
 
-In **touchpad mode (터치패드)**, dragging moves the cursor like a laptop touchpad, tapping clicks, and tapping then quickly dragging drags.
+In **touchpad mode**, dragging moves the cursor like a laptop touchpad, tapping clicks, and tapping then quickly dragging drags.
 
 ### Transfer method (Menu → Display settings · status)
 
@@ -251,22 +251,22 @@ If a method fails, Remote switches automatically: HEVC → H.264 → JPEG.
 
 ## 7. System and account menus
 
-### System menu (메뉴 → PC 관리 → 시스템)
+### System menu (Menu → PC management → System)
 
-- **Power (전원)**: lock, sleep, restart or shut down
-- **Scheduled power (전원 예약)**: restart, shut down or sleep after some minutes or at a set time, from 1 minute to 7 days ahead. Schedules survive a Remote restart and can be cancelled.
-- **Start automatically (자동 실행)**: start Remote when Windows logs in ([section 11](#11-starting-automatically-after-a-reboot))
-- **Screen resolution (화면 해상도)**: change the PC's own resolution
-- **Virtual monitor (가상 모니터)**: a PC without a monitor may be limited to about 30 fps. This adds a 60 Hz virtual monitor while you are connected.
-  - Press **Install driver (드라이버 설치)** once. The driver is downloaded from Parsec's official site and verified before installation. Remote must run as administrator.
+- **Power**: lock, sleep, restart or shut down
+- **Scheduled power**: restart, shut down or sleep after some minutes or at a set time, from 1 minute to 7 days ahead. Schedules survive a Remote restart and can be cancelled.
+- **Start Remote when Windows logs in**: starts Remote with administrator rights after login ([section 11](#11-starting-automatically-after-a-reboot))
+- **Screen resolution**: change the PC's own resolution
+- **Virtual monitor**: a PC without a monitor may be limited to about 30 fps. This adds a 60 Hz virtual monitor while you are connected.
+  - Press **Install driver** once. The driver is downloaded from Parsec's official site and verified before installation. Remote must run as administrator.
   - Modes: only when there is no monitor (default), always while connected, or off
   - It turns off one minute after the last connection ends, or when you plug in a real monitor.
   - To remove it, uninstall "Parsec Virtual Display Driver" in Windows Settings → Apps.
-- **Lock screen and UAC control (잠금 화면·UAC 조작)**: see and use the lock screen and administrator prompts ([section 17](#17-limitations))
-- **Update (업데이트)**: check for updates or upload an exe yourself ([section 13](#13-updates))
+- **Also control the lock screen and administrator prompts**: see and use the lock screen and administrator prompts ([section 17](#17-limitations))
+- **Update**: check for updates or upload an exe yourself ([section 13](#13-updates))
 - **Wake-on-LAN info**: this PC's MAC addresses and internal IPs
 
-### Account menu (메뉴 → 계정)
+### Account menu (Menu → Account)
 
 - Turn two-factor authentication on or off
 - Change your password. All your other devices are logged out.
@@ -279,9 +279,9 @@ If a method fails, Remote switches automatically: HEVC → H.264 → JPEG.
 
 | Role | What it allows |
 |---|---|
-| Administrator (관리자) | Everything, including accounts, updates, power, terminal and screen sharing |
-| Control (조작) | Mouse, keyboard, files, clipboard and programs on the PCs you choose |
-| View only (보기만) | Watching the PCs you choose, with sound, chat and recording |
+| Administrator | Everything, including accounts, updates, power, terminal and screen sharing |
+| Control | Mouse, keyboard, files, clipboard and programs on the PCs you choose |
+| View only | Watching the PCs you choose, with sound, chat and recording |
 
 Giving someone Control is like handing them the whole PC. On the main PC it is practically the same as Administrator, because they can operate Remote itself. Changing a role logs that account out.
 
@@ -294,11 +294,11 @@ Strongly recommended.
 **Turn it on**
 
 1. Install Authy or Google Authenticator on your phone.
-2. Account menu → two-factor authentication (2단계 인증) → turn on (2단계 인증 켜기)
+2. Account menu → **Two-factor authentication** → **Turn on 2FA**
 3. In the authenticator app, add an account and scan the QR code. Use the app itself, not the phone's camera. If scanning fails, type in the key shown.
 4. Enter the 6-digit code to confirm. Finish within 10 minutes.
 
-**Turn it off**: account menu → enter your password and a code → turn off (2단계 인증 끄기)
+**Turn it off**: account menu → enter your password and a code → **Turn off 2FA**
 
 **If you lose your phone**, run this on the PC: `Remote.exe --reset-2fa <email>`
 
@@ -312,7 +312,7 @@ Strongly recommended.
 - Updates from GitHub are installed only if the developer's signature is valid.
 - Login cookies use HttpOnly and SameSite=Strict. Requests from other sites are rejected, and the page can't be embedded elsewhere.
 
-### Emergency control (비상 제어)
+### Emergency control
 
 Use `https://remote.example.com/emergency` when you can't log in. With the emergency key you can restart Remote, or reboot or shut down the PC.
 
@@ -349,7 +349,7 @@ To see accurate CPU temperatures:
 2. Run Remote as administrator.
 3. Turn automatic start on again as described in [section 11](#11-starting-automatically-after-a-reboot), so that it starts with administrator rights.
 
-Without the driver or administrator rights, a motherboard sensor value marked "(보드)" is shown, or no temperature at all.
+Without the driver or administrator rights, a motherboard sensor value marked "(board)" is shown, or no temperature at all.
 
 ## 11. Starting automatically after a reboot
 
@@ -377,7 +377,7 @@ Only switch the plug off after shutting the PC down properly from Remote.
 
 **Method 2: Wake-on-LAN**
 
-A PC added in [section 19](#19-controlling-other-pcs) can be started with **Turn on (켜기)** in the PC list. The main PC must be on and connected to the same router. The main PC can't start itself this way.
+A PC added in [section 19](#19-controlling-other-pcs) can be started with **Turn on** in the PC list. The main PC must be on and connected to the same router. The main PC can't start itself this way.
 
 On the PC you want to wake:
 
@@ -397,9 +397,9 @@ Your `config.json` and `remote.db` are kept.
 
 **Manual updates**
 
-- PC list → **Update all (모두 업데이트)**: updates every PC that is on, with the main PC last
-- System menu → **Check for updates (업데이트 확인)**. This needs `GitHubRepo`.
-- System menu → **Upload exe (exe 직접 올리기)**
+- PC list → **Update all PCs**: updates every PC that is on, with the main PC last
+- System menu → **Check for updates**. This needs `GitHubRepo`.
+- System menu → **Upload exe**
 - Or stop Remote and replace `Remote.exe` yourself
 
 ## 14. config.json settings
@@ -427,6 +427,7 @@ Your `config.json` and `remote.db` are kept.
 | `PublicIpAlert` | `true` | Email when the public IP changes |
 | `PublicIpCheckMinutes` | `10` | Minutes between public IP checks |
 | `PublicDomain` | `""` | Your domain, for example `"remote.example.com"` |
+| `Language` | `"auto"` | Language of the Remote window, tray, chat window, logs and emails: `"auto"` (Windows display language), `"en"` or `"ko"` |
 | `LogFolder` | `""` | Log folder (empty = `logs` next to `Remote.exe`) |
 | `FileFolder` | `""` | Upload folder (empty = Downloads) |
 | `PreventSleep` | `true` | Keep the PC awake while Remote is running |
@@ -508,7 +509,7 @@ You can move `remote.db` to another PC, but two-factor authentication must be re
 
 ## 17. Limitations
 
-- **Administrator prompts and the lock screen** can be used only after turning on **Lock screen and UAC control (잠금 화면·UAC 조작)** in the system menu. Remote must be running as administrator. This installs a Windows service in `C:\Program Files\RemoteSecure`, and turning it off removes the service.
+- **Administrator prompts and the lock screen** can be used only after turning on **Also control the lock screen and administrator prompts** in the system menu. Remote must be running as administrator. This installs a Windows service in `C:\Program Files\RemoteSecure`, and turning it off removes the service.
 - After a reboot, Remote doesn't run until someone logs in to Windows. Use automatic login ([section 11](#11-starting-automatically-after-a-reboot)).
 - Ctrl+Alt+Del can't be sent.
 - Files can't be copied and pasted through the clipboard.
@@ -521,7 +522,7 @@ You can move `remote.db` to another PC, but two-factor authentication must be re
 **Can't connect from outside**
 
 1. Check that `http://localhost:8443` works on the PC itself. If not, Remote isn't running.
-2. If you see `이 원격 프로그램은 한국에서만 접속할 수 있습니다.`, you are blocked by the country restriction. Set `"AllowedCountry": ""` and restart Remote.
+2. If you see `This remote program can only be used from Korea.`, you are blocked by the country restriction. Set `"AllowedCountry": ""` and restart Remote.
 3. Check port forwarding (443 → 8443) and the firewall.
 4. Check whether the PC's internal IP or your public IP has changed.
 5. Check for double NAT.
@@ -538,7 +539,7 @@ You can move `remote.db` to another PC, but two-factor authentication must be re
 
 **No CPU temperature**: see [section 10](#10-cpu-temperature-pawnio-driver).
 
-**Updates don't work**: check `GitHubRepo` and `AutoUpdate`, and look for `업데이트 확인 실패` in the Remote window.
+**Updates don't work**: check `GitHubRepo` and `AutoUpdate`, and look for `Update check failed` in the Remote window.
 
 ## 19. Controlling other PCs
 
@@ -546,21 +547,21 @@ You can control other PCs, such as a laptop or a PC in another home, through you
 
 **Add a PC**
 
-1. Log in and open **PC list (PC 목록)** from the top bar.
-2. Enter a name under **Add PC (PC 추가)** and add it.
+1. Log in and open **PC list** from the top bar.
+2. Enter a name under **Add and manage PCs** and add it.
 3. Copy the connection key. It is shown only once. Download `Remote.exe` and `autostart.bat` there.
 4. On the other PC, put both files in the same folder and run `Remote.exe`, preferably as administrator.
-   - Paste the key at **`연결 키:`**
-   - Enter the main PC's address at **`메인 PC 주소:`**, for example `https://remote.example.com`
+   - Paste the key at **`Connection key:`**
+   - Enter the main PC's address at **`Main PC address:`**, for example `https://remote.example.com`
    - If that PC has already been using Remote, run `Remote.exe --agent <key> https://remote.example.com` instead.
 5. Run `autostart.bat` there to start Remote at every login.
-6. When the PC shows as on (켜짐) in the list, press **Connect (연결)**.
+6. When the PC shows as on in the list, press **Connect**.
 
 **Good to know**
 
 - Nearly everything works as on the main PC, including sound, files, terminal and power. Menus act on the PC you are currently viewing.
 - Accounts, two-factor authentication and login history are managed on the main PC only.
-- **Turn on (켜기)** sends a Wake-on-LAN signal ([section 12](#12-turning-the-pc-on-remotely)). Deleting a PC makes its key invalid.
+- **Turn on** sends a Wake-on-LAN signal ([section 12](#12-turning-the-pc-on-remotely)). Deleting a PC makes its key invalid.
 - The screen and files pass through the main PC, so its internet speed matters.
 - Commands on the other PC: `status`, `update`, `unlink` (remove the key), `stop`
 - If the main PC is off, the other PC keeps trying to reconnect.

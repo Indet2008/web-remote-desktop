@@ -76,9 +76,9 @@ internal static class FileLog
     public static bool Harmless(Exception e) =>
         e is OperationCanceledException or IOException or SocketException or WebSocketException or ObjectDisposedException or BadHttpRequestException;
 
-    public static void Write(string text) => Append(text, Problem.IsMatch(text));
+    public static void Write(string text) => Append(Lang.T(text), Problem.IsMatch(text));
 
-    public static void Error(string text, Exception e) => Append($"{text}{Environment.NewLine}{e}", true);
+    public static void Error(string text, Exception e) => Append($"{Lang.T(text)}{Environment.NewLine}{e}", true);
 
     public static async Task CatchRequest(HttpContext ctx, RequestDelegate next)
     {

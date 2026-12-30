@@ -25,7 +25,7 @@ internal static partial class Program
         {
             string nonce = Convert.ToBase64String(RandomNumberGenerator.GetBytes(16));
             ctx.Response.Headers["Content-Security-Policy"] =
-                $"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'self' 'unsafe-inline'; " +
+                $"default-src 'none'; script-src 'self' 'nonce-{nonce}'; style-src 'self' 'unsafe-inline'; " +
                 "connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
             return Results.Content(Resource("emergency.html").Replace("<script>", $"<script nonce=\"{nonce}\">"), "text/html; charset=utf-8");
         });
@@ -76,6 +76,8 @@ internal static partial class Program
         });
 
         app.MapGet("/qrcode.js", () => Results.Content(Resource("qrcode.js"), "text/javascript; charset=utf-8"));
+        string lang = Resource("lang.js").Replace("__DICT__", Lang.Json());
+        app.MapGet("/lang.js", () => Results.Content(lang, "text/javascript; charset=utf-8"));
         app.MapGet("/admin.css", () => Results.Content(Resource("admin.css"), "text/css; charset=utf-8"));
         app.MapGet("/manifest.webmanifest", () => Results.Content(Resource("manifest.webmanifest"), "application/manifest+json; charset=utf-8"));
         foreach (string icon in new[] { "icon-192.png", "icon-512.png", "apple-touch-icon.png" })
