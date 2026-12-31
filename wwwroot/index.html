@@ -319,7 +319,7 @@
   </details>
   <details class="rm-sec" name="rm-menu" data-a="control"><summary>키보드</summary>
     <label class="rm-set" data-a="control"><span>단축키 보내기</span><select class="ad-input" id="combo" title="단축키 보내기"><option value="">고르기</option><option value="MetaLeft">Win</option><option value="AltLeft+Tab">Alt+Tab</option><option value="MetaLeft+Tab">Win+Tab (작업 보기)</option><option value="AltLeft+F4">Alt+F4</option><option value="MetaLeft+KeyD">Win+D (바탕화면)</option><option value="MetaLeft+KeyE">Win+E (탐색기)</option><option value="MetaLeft+KeyR">Win+R (실행)</option><option value="MetaLeft+KeyI">Win+I (설정)</option><option value="MetaLeft+KeyV">Win+V (클립보드 기록)</option><option value="MetaLeft+ShiftLeft+KeyS">Win+Shift+S (캡처)</option><option value="ControlLeft+Escape">Ctrl+Esc (시작)</option><option value="ControlLeft+KeyW">Ctrl+W</option><option value="ControlLeft+KeyT">Ctrl+T</option><option value="ControlLeft+KeyN">Ctrl+N</option><option value="ControlLeft+Tab">Ctrl+Tab</option><option value="F11">F11</option><option value="PrintScreen">PrtSc</option><option value="AudioVolumeMute">음소거</option><option value="AudioVolumeDown">볼륨 -</option><option value="AudioVolumeUp">볼륨 +</option><option value="MediaPlayPause">재생/일시정지</option></select></label>
-    <label class="rm-set rm-d" data-a="control"><span>입력 방식</span><select class="ad-input" id="kmode" title="키 입력 방식"><option value="text">일반</option><option value="raw">게임</option></select></label>
+    <label class="rm-set rm-d" data-a="control"><span>입력 방식</span><select class="ad-input" id="kmode" title="바로 입력: 한글이 치는 대로 바로 보이고 한/영 키는 원격 PC에서 바뀝니다. 완성 후 입력: 내 PC에서 완성된 글자만 보냅니다."><option value="raw">바로 입력</option><option value="text">완성 후 입력</option></select></label>
     <label class="rm-chk rm-gap" title="Ctrl+Alt+Shift+K"><input type="checkbox" id="keyOff"> 내 키보드를 원격 PC로 보내지 않기</label>
     <p class="rm-msg rm-d">전체 화면에서는 Win, Alt+Tab, Ctrl+W 를 누르면 그대로 원격 PC로 갑니다.
 Ctrl+Alt+Shift 를 누른 채 F 전체 화면 · K 키 전송 · M 메뉴</p>
@@ -1224,7 +1224,7 @@ const held = new Set();
 function refocus() { if (!mobile) ime.focus(); }
 function panelOpen() { return [...document.querySelectorAll(".rm-panel")].some(p => p.style.display === "block" && !p.classList.contains("closing")); }
 const imeKeys = new Set(["Backspace", "Delete", "Enter", "NumpadEnter", "Tab", "Escape", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"]);
-let rawKeys = !mobile && localStorage.getItem("remoteKeyMode") === "raw";
+let rawKeys = !mobile && (localStorage.getItem("remoteKeyMode") || (/^ko\b/i.test(navigator.language || "") && !/Mac/.test(navigator.platform) ? "raw" : "text")) === "raw";
 $("kmode").value = rawKeys ? "raw" : "text";
 $("kmode").onchange = () => { rawKeys = $("kmode").value === "raw"; localStorage.setItem("remoteKeyMode", rawKeys ? "raw" : "text"); ime.focus(); };
 function sendCombo(list) {
@@ -1333,6 +1333,7 @@ function macTap(e, raw) {
   for (const d of [true, false]) send({ t: "key", code: e.code, down: d, raw });
   return true;
 }
+function pasteKey(e) { return e.code === "KeyV" && (mac ? e.metaKey || e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.altKey && !e.shiftKey; }
 function keyHandler(down) {
   return e => {
     const at = document.activeElement;
@@ -1367,10 +1368,12 @@ function keyHandler(down) {
     }
     if (rawKeys || locked()) {
       if (!e.code) return;
+      if (down && !locked() && pasteKey(e)) return;
       e.preventDefault();
-      if (down) pressMods(e, true);
-      if (down && macTap(e, true)) return;
-      if (down) held.add(e.code); else held.delete(e.code);
+      if (!down) return;
+      pressMods(e, true);
+      if (macTap(e, true)) return;
+      held.add(e.code);
       send({ t: "key", code: e.code, down, raw: true });
       return;
     }
@@ -1396,7 +1399,7 @@ function keyHandler(down) {
       commitText();
     }
     if (e.keyCode === 229 && !imeKeys.has(e.code) && !shortcut) return;
-    if (e.code === "KeyV" && (mac ? e.metaKey || e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.altKey && !e.shiftKey) return;
+    if (pasteKey(e)) return;
     const printable = e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey;
     e.preventDefault();
     if (printable) { send({ t: "text", s: e.key }); return; }

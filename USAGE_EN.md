@@ -1,4 +1,4 @@
-# Remote 1.0.1 User Guide
+# Remote 1.0.2 User Guide
 
 View and control your home Windows PC from a web browser.
 
@@ -157,12 +157,13 @@ Press **Turn on sound** in the menu. Sound arrives about 0.1–0.2 seconds late 
 - In full screen, keys such as Win, Alt+Tab, Ctrl+W and Esc go to the remote PC. This needs Chrome, Edge or Whale over HTTPS, and full screen must be started with the **Full screen** button. F11 doesn't work for this.
 - Win+L and Ctrl+Alt+Del are always handled by your own PC.
 - The top bar is replaced by a round floating button. It opens shortcuts, monitor selection, menu, chat and disconnect. You can drag it anywhere. It turns red and shows the reason if the connection drops. If you hide it, press Ctrl+Alt+Shift+M to open the menu.
-- By default, full screen starts when you connect. To change this: **Menu → Keyboard → "Full screen when connecting"**.
 
 ### Keyboard
 
-- **Normal (default)**: characters are sent as typed, including text from your own input method.
-- **Game**: every key is sent like a real keyboard. Use it when a game ignores your keys.
+Choose how keys are sent in **Menu → Keyboard → Input mode**.
+
+- **Finished text (default)**: characters are sent as typed, including text from your own input method once each character is complete.
+- **Direct**: every key is sent like a real keyboard. Use it when a game ignores your keys. Korean appears as you type, using the Korean input method on the remote PC. This is the default when your browser language is Korean, except on a Mac. If the two PCs use different keyboard layouts, use **Finished text**.
 
 | Shortcut | Action |
 |---|---|
